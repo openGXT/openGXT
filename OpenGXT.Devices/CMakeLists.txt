@@ -1,0 +1,1 @@
+add_opengxt_module(Devices DEPENDS HID)
