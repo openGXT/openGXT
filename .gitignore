@@ -1,0 +1,11 @@
+/Build/
+/CMakeUserPresets.json
+
+.vs/
+.vscode/
+.DS_Store
+
+*.key
+*.pem
+*.pfx
+*.p12

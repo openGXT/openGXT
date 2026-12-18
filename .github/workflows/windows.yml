@@ -1,0 +1,24 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        build-type: [Debug, Release]
+    steps:
+      - name: Download source archive
+        shell: bash
+        run: |
+          curl -fsSL "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.tar.gz" |
+            tar -xz --strip-components 1
+      - name: Build
+        run: ./Scripts/Windows/Compile.ps1 ${{ matrix.build-type }}
