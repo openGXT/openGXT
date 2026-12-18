@@ -16,10 +16,13 @@ add_compile_options(
     /GR-
     /utf-8
     /Zc:inline
+    /guard:cf
     $<$<CONFIG:Release>:/Gw>
 )
 
 add_link_options(
+    /guard:cf
+    /CETCOMPAT
     $<$<CONFIG:Release>:/DEBUG:FULL>
     $<$<CONFIG:Release>:/OPT:REF>
     $<$<CONFIG:Release>:/OPT:ICF>
