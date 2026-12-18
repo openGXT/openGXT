@@ -1,1 +1,0 @@
-add_opengxt_module(Hid)
